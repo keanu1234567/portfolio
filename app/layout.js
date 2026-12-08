@@ -13,6 +13,9 @@ export const metadata = {
   keywords: ["Keanu James Grecia", "Developer", "portfolio"],
   authors: [{ name: "Keanu James Grecia" }],
   alternates: { canonical: "/" },
+  verification: {
+    google: "pHPWJKQGVMBFxuOeBz5sdM6e6xVSmX44tjdMCf5XGzA",
+  },
   openGraph: {
     type: "website",
     url: siteUrl,
