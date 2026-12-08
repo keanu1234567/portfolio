@@ -1,4 +1,4 @@
-const siteUrl = "https://Keanu James Grecia.app";
+const siteUrl = "https://keanujamesgrecia.vercel.app";
 
 const skills = ["Skill 1", "Skill 2", "Skill 3", "Skill 4"];
 
@@ -90,7 +90,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>&copy; {new Date().getFullYear()} Your Name</footer>
+      <footer>&copy; 2026 Keanu James Grecia</footer>
     </>
   );
 }

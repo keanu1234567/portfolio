@@ -1,28 +1,28 @@
 import "./globals.css";
 
-const siteUrl = "https://Keanu James Grecia.vercel.app";
+const siteUrl = "https://keanujamesgrecia.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Keanu James Grecia | Developer",
-    template: "%s | Your Name",
+    template: "%s | Keanu James Grecia",
   },
   description:
-    "Your Name, Your Job Title. Portfolio of projects, skills and experience.",
-  keywords: ["Your Name", "Your Job Title", "portfolio", "your city"],
-  authors: [{ name: "Your Name" }],
+    "Keanu James Grecia, Developer. Portfolio of projects, skills and experience.",
+  keywords: ["Keanu James Grecia", "Developer", "portfolio"],
+  authors: [{ name: "Keanu James Grecia" }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Your Name Portfolio",
-    title: "Your Name | Your Job Title",
+    siteName: "Keanu James Grecia Portfolio",
+    title: "Keanu James Grecia | Developer",
     description: "Portfolio of projects, skills and experience.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Name | Your Job Title",
+    title: "Keanu James Grecia | Developer",
     description: "Portfolio of projects, skills and experience.",
   },
   robots: { index: true, follow: true },
