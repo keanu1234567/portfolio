@@ -66,15 +66,15 @@ export default function SkillsChart({ skills }) {
             </p>
             <p className="mt-1 text-stone-600 dark:text-stone-400">{shown.detail}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {(shown.tools ?? []).map((t) => (
-                <li
-                  key={t}
-                  className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium dark:border-white/10 dark:bg-white/5"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
+                {[...new Set(shown.tools ?? [])].map((t) => (
+                    <li
+                    key={t}
+                    className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium dark:border-white/10 dark:bg-white/5"
+                    >
+                    {t}
+                    </li>
+                ))}
+                </ul>
           </>
         ) : (
           <p className="text-stone-500">Hover over or tap a skill to see the details.</p>
