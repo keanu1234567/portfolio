@@ -18,7 +18,7 @@ export default function ProjectsPage() {
             <h2 className="text-xl font-bold">{p.title}</h2>
             <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">{p.text}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {p.tags.map((t) => (
+              {(p.tags ?? []).map((t) => (
                 <li
                   key={t}
                   className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium dark:border-white/10 dark:bg-white/5"
