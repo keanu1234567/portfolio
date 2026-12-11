@@ -1,0 +1,108 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+const links = [
+  { href: "/", label: "Home", icon: "🏠" },
+  { href: "/projects", label: "Projects", icon: "📁" },
+  { href: "/services", label: "Services", icon: "🛠️" },
+  { href: "/about", label: "About", icon: "👤" },
+  { href: "/contact", label: "Contact", icon: "✉️" },
+];
+
+const social =
+  "flex h-9 w-9 items-center justify-center rounded-full bg-white text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:text-orange-500 dark:bg-white/10";
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch (e) {}
+  };
+
+  const renderLinks = (onClick) => (
+    <nav className="space-y-1">
+      {links.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          onClick={onClick}
+          className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition ${
+            pathname === l.href
+              ? "bg-white font-semibold shadow-sm dark:bg-white/10"
+              : "hover:bg-white/60 dark:hover:bg-white/5"
+          }`}
+        >
+          <span>{l.icon}</span>
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+
+  return (
+    <>
+      {/* DESKTOP SIDEBAR */}
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-72 lg:flex-col lg:gap-6 lg:p-8">
+        <div className="text-center">
+          <div className="mx-auto h-28 w-28 overflow-hidden rounded-3xl shadow-lg ring-4 ring-white/70 dark:ring-white/10">
+            <Image
+              src="/profile.jpg"
+              alt="Keanu James Grecia, Developer"
+              width={224}
+              height={224}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <h2 className="mt-4 text-lg font-bold">Keanu James Grecia</h2>
+          <p className="text-xs text-stone-500">@keanu1234567</p>
+          <div className="mt-4 flex justify-center gap-2">
+            <a href="https://github.com/keanu1234567" aria-label="GitHub" className={social}>
+              GH
+            </a>
+            <a href="https://www.linkedin.com/in/your-username" aria-label="LinkedIn" className={social}>
+              in
+            </a>
+            <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" className={social}>
+              {dark ? "☀️" : "🌙"}
+            </button>
+          </div>
+        </div>
+        <hr className="border-stone-300 dark:border-white/10" />
+        {renderLinks()}
+      </aside>
+
+      {/* MOBILE TOP BAR */}
+      <header className="sticky top-0 z-50 border-b border-black/5 bg-[#F4F4ED]/85 backdrop-blur lg:hidden dark:border-white/10 dark:bg-stone-950/85">
+        <div className="flex items-center justify-between px-4 py-3">
+          <Link href="/" className="font-bold">
+            Keanu James Grecia
+          </Link>
+          <div className="flex gap-2">
+            <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" className={social}>
+              {dark ? "☀️" : "🌙"}
+            </button>
+            <button type="button" onClick={() => setOpen(!open)} aria-label="Open menu" className={social}>
+              {open ? "✕" : "☰"}
+            </button>
+          </div>
+        </div>
+        {open && <div className="px-4 pb-4">{renderLinks(() => setOpen(false))}</div>}
+      </header>
+    </>
+  );
+}

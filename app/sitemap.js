@@ -1,10 +1,10 @@
+const siteUrl = "https://keanujamesgrecia.vercel.app";
+
 export default function sitemap() {
-  return [
-    {
-      url: "https://keanujamesgrecia.vercel.app",
-      lastModified: "2026-12-08",
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return ["", "/projects", "/services", "/about", "/contact"].map((path) => ({
+    url: siteUrl + path,
+    lastModified: "2026-12-11",
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : 0.7,
+  }));
 }

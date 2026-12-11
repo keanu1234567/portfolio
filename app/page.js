@@ -1,25 +1,24 @@
+import Link from "next/link";
+import { card, CardTitle } from "@/components/ui";
+import Gallery from "@/components/Gallery";
+import { tools, skills, education, hamitourShots } from "@/lib/data";
+import { toolIcons } from "@/lib/toolIcons";
+
 const siteUrl = "https://keanujamesgrecia.vercel.app";
 
-const skills = ["Skill 1", "Skill 2", "Skill 3", "Skill 4"];
-
-const projects = [
-  { title: "Project One", text: "What it does, your role and the tools used." },
-  { title: "Project Two", text: "What it does, your role and the tools used." },
-  { title: "Project Three", text: "What it does, your role and the tools used." },
-];
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Your Name",
-    jobTitle: "Your Job Title",
+    name: "Keanu James Grecia",
+    jobTitle: "Developer",
     url: siteUrl,
     email: "mailto:you@example.com",
-    sameAs: [
-      "https://github.com/your-username",
-      "https://www.linkedin.com/in/your-username",
-    ],
+    sameAs: ["https://github.com/keanu1234567"],
   };
 
   return (
@@ -29,68 +28,162 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header>
-        <a className="logo" href="#home">Your Name</a>
-        <nav>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <main>
-        <section id="home" className="hero">
-          <p>Hello, I&apos;m</p>
-          <h1>Your Name</h1>
-          <h2>Your Job Title</h2>
-          <p>One sentence about what you do and the role you want.</p>
-          <a className="button" href="#projects">View my work</a>
-        </section>
-
-        <section id="about">
-          <h2>About Me</h2>
-          <p>Your background, strengths and career goal.</p>
-        </section>
-
-        <section id="skills">
-          <h2>Skills</h2>
-          <ul className="tags">
-            {skills.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="projects">
-          <h2>Projects</h2>
-          <div className="grid">
-            {projects.map((p) => (
-              <article key={p.title}>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
+      {/* HERO */}
+      <section>
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Turning Ideas into Reality
+          </h1>
+          <Link
+            href="/contact"
+            className="hidden shrink-0 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-[#F4F4ED] transition hover:-translate-y-0.5 hover:bg-stone-700 sm:inline-block dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
+          >
+            Get in touch
+          </Link>
+        </div>
+      </section>
+      {/* TOOLS STRIP */}
+      <div className={`${card} mt-8 flex items-center gap-4 p-4 sm:gap-6`}>
+        <div className="shrink-0 pl-2">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Tech Stack</p>
+          <p className="font-bold leading-tight">Tools I use</p>
+        </div>
+        <div className="marquee min-w-0 flex-1 overflow-hidden rounded-full border border-stone-200 bg-white/60 dark:border-white/10 dark:bg-white/5">
+          <div className="animate-marquee flex w-max gap-8 py-2.5 pr-8">
+            {[...tools, ...tools].map((t, i) => {
+              const entry = toolIcons[t];
+              return (
+                <span key={i} className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
+                  {entry && (
+                    <entry.Icon
+                      className="h-5 w-5"
+                      style={entry.color ? { color: entry.color } : undefined}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {t}
+                </span>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </div>
 
-        <section id="experience">
-          <h2>Experience and Education</h2>
-          <h3>Position, Company</h3>
-          <p>Year to Year. Duties and achievements.</p>
-          <h3>Course, School</h3>
-          <p>Year graduated.</p>
-        </section>
+      {/* INTRODUCTION */}
+      <section className={`${card} mt-6 p-6 sm:p-8`}>
+        <p className="text-sm font-bold uppercase tracking-widest text-orange-500">Introduction</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          Hi, I&apos;m Keanu James Grecia.
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-stone-600 dark:text-stone-400">
+          Junior Full-Stack Web Developer | IT Graduate
+        </p>
+        <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
+        I'm an aspiring web developer passionate about building functional, user-friendly, and innovative digital solutions. I have experience working with web development, database management, system development, and UI/UX design. I enjoy learning new technologies, exploring creative ideas, and turning concepts into practical applications.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/projects"
+            className="rounded-full border-2 border-orange-500 bg-orange-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:-translate-y-0.5 hover:border-orange-600 hover:bg-orange-600"
+          >
+            View my work
+          </Link>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border-2 border-stone-900 px-7 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-stone-900/5 dark:border-stone-100 dark:hover:bg-white/10"
+          >
+            Resume
+          </a>
+        </div>
+      </section>
 
-        <section id="contact">
-          <h2>Contact</h2>
-          <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-          <p>GitHub: <a href="https://github.com/your-username">github.com/your-username</a></p>
-        </section>
-      </main>
+      {/* PROJECTS, EDUCATION, SKILLS */}
+      <div className="mt-6 rounded-[2rem] bg-gradient-to-br from-white/40 to-indigo-200/40 p-3 sm:p-4 dark:from-white/5 dark:to-indigo-500/10">
+        <div className="grid gap-4 md:grid-cols-3">
+         <section className={`${card} p-6 md:col-span-2`}>
+            <CardTitle icon="⭐">Featured Project</CardTitle>
 
-      <footer>&copy; 2026 Keanu James Grecia</footer>
+            {/* VIDEO FRAME */}
+            <div className="mt-4 overflow-hidden rounded-2xl border border-stone-300 bg-stone-900 shadow-lg dark:border-white/10">
+              <div className="flex items-center gap-1.5 bg-stone-200 px-4 py-2.5 dark:bg-stone-800">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+              </div>
+              <video
+                className="aspect-video w-full object-cover"
+                src="/hamitour.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="HamiTour project preview"
+              />
+            </div>
+
+            <h3 className="mt-5 text-2xl font-bold">HamiTour</h3>
+            <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+              HamiTour is an interactive virtual tour system designed to bring the wonders of Mt. Hamiguitan to anyone, anywhere. Through immersive 360° panoramas and educational content, HamiTour allows students, tourists, and researchers to explore the protected mountain virtually while learning about its biodiversity and conservation efforts.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {["React.js", "JavaScript", "Firebase/Firestore", "Three.js", "PANOLENS.js", "Vercel"].map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium dark:border-white/10 dark:bg-white/5"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <a
+                href="https://hamitour.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-orange-600"
+              >
+                View live
+              </a>
+
+              <Gallery images={hamitourShots} />  
+
+              <Link href="/projects" className="text-sm font-semibold text-orange-500 hover:underline">
+                See all projects →
+              </Link>
+            </div>
+          </section>
+
+          <div className="flex flex-col gap-4">
+            <section className={`${card} p-6`}>
+              <CardTitle icon="🎓">Education</CardTitle>
+              {education.map((e) => (
+                <div key={e.course} className="mt-4">
+                  <p className="font-semibold">{e.course}</p>
+                  <p className="text-sm text-stone-600 dark:text-stone-400">{e.school}</p>
+                  <p className="text-sm font-semibold text-orange-500">{e.year}</p>
+                </div>
+              ))}
+            </section>
+
+            <section className={`${card} p-6`}>
+              <CardTitle icon="⚡">Skills</CardTitle>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {skills.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium transition hover:border-orange-500 hover:text-orange-500 dark:border-white/10 dark:bg-white/5"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
