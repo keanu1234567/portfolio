@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin, FaFacebook, FaDiscord } from "react-icons/fa6"; 
 
 const links = [
   { href: "/", label: "Home", icon: "🏠" },
@@ -71,16 +72,51 @@ export default function Sidebar() {
           <h2 className="mt-4 text-lg font-bold">Keanu James Grecia</h2>
           <p className="text-xs text-stone-500">@keanu1234567</p>
           <div className="mt-4 flex justify-center gap-2">
-            <a href="https://github.com/keanu1234567" aria-label="GitHub" className={social}>
-              GH
-            </a>
-            <a href="https://www.linkedin.com/in/your-username" aria-label="LinkedIn" className={social}>
-              in
-            </a>
-            <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" className={social}>
-              {dark ? "☀️" : "🌙"}
-            </button>
-          </div>
+                <a
+                  href="https://github.com/keanu1234567"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className={social}
+                >
+                  <FaGithub size={18} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/keanu-james-grecia-700347404/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className={social}
+                >
+                  <FaLinkedin size={18} />
+                </a>
+                <a
+                  href="https://www.facebook.com/kean.grecia.1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className={social}
+                >
+                  <FaFacebook size={18} />
+                </a>
+                <a
+                  href="https://discord.gg/xejFPwcshT"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Discord"
+                  className={social}
+                >
+                  <FaDiscord size={18} />
+                </a>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label="Toggle dark and light mode"
+                  className={social}
+                >
+                  {dark ? "☀️" : "🌙"}
+                </button>
+              </div>
         </div>
         <hr className="border-stone-300 dark:border-white/10" />
         {renderLinks()}

@@ -3,6 +3,7 @@ import { card, CardTitle } from "@/components/ui";
 import Gallery from "@/components/Gallery";
 import { tools, skills, education, hamitourShots } from "@/lib/data";
 import { toolIcons } from "@/lib/toolIcons";
+import SkillsChart from "@/components/SkillsChart";
 
 const siteUrl = "https://keanujamesgrecia.vercel.app";
 
@@ -76,11 +77,11 @@ export default function Home() {
           Hi, I&apos;m Keanu James Grecia.
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-stone-600 dark:text-stone-400">
-          Junior Full-Stack Web Developer | IT Graduate
+          Junior Full-Stack Developer | IT Graduate
         </p>
-        <p className="mt-3 max-w-2xl text-stone-600 dark:text-stone-400">
-        I'm an aspiring web developer passionate about building functional, user-friendly, and innovative digital solutions. I have experience working with web development, database management, system development, and UI/UX design. I enjoy learning new technologies, exploring creative ideas, and turning concepts into practical applications.
-        </p>
+       <p className="mt-3 text-stone-600 dark:text-stone-400">
+        I&apos;m an aspiring developer passionate about building functional, user-friendly, and innovative digital solutions. I have experience working with web development, database management, system development, and UI/UX design. I enjoy learning new technologies, exploring creative ideas, and turning concepts into practical applications.
+      </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/projects"
@@ -168,18 +169,9 @@ export default function Home() {
               ))}
             </section>
 
-            <section className={`${card} p-6`}>
+           <section className={`${card} p-6`}>
               <CardTitle icon="⚡">Skills</CardTitle>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {skills.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-full border border-stone-200 bg-white/70 px-3 py-1 text-xs font-medium transition hover:border-orange-500 hover:text-orange-500 dark:border-white/10 dark:bg-white/5"
-                  >
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <SkillsChart skills={skills} />
             </section>
           </div>
         </div>
