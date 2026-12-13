@@ -125,9 +125,18 @@ export default function Sidebar() {
       {/* MOBILE TOP BAR */}
       <header className="sticky top-0 z-50 border-b border-black/5 bg-[#F4F4ED]/85 backdrop-blur lg:hidden dark:border-white/10 dark:bg-stone-950/85">
         <div className="flex items-center justify-between px-4 py-3">
-          <Link href="/" className="font-bold">
-            Keanu James Grecia
-          </Link>
+          <Link href="/" className="flex items-center gap-3 font-bold">
+              <span className="h-9 w-9 overflow-hidden rounded-full ring-2 ring-orange-500/60">
+                <Image
+                  src="/profile.jpg"
+                  alt="Keanu James Grecia, Developer"
+                  width={72}
+                  height={72}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              Keanu James Grecia
+            </Link>
           <div className="flex gap-2">
             <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" className={social}>
               {dark ? "☀️" : "🌙"}
