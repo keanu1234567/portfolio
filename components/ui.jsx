@@ -4,7 +4,7 @@ export const card =
 export function CardTitle({ icon, children }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500 text-lg text-white shadow-md shadow-orange-500/30">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-orange-500/20 bg-orange-500/10 text-lg text-orange-600 dark:text-orange-400">
         {icon}
       </span>
       <h2 className="text-sm font-bold uppercase tracking-wider">{children}</h2>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { FiImage } from "react-icons/fi";
 
 export default function Gallery({ images, label = "View Gallery" }) {
   const [open, setOpen] = useState(false);
@@ -57,16 +58,17 @@ export default function Gallery({ images, label = "View Gallery" }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => {
-          setIndex(0);
-          setOpen(true);
-        }}
-        className="rounded-full border-2 border-orange-500 px-5 py-2 text-sm font-semibold text-orange-500 transition hover:-translate-y-0.5 hover:bg-orange-500 hover:text-white"
-      >
-        🖼️ {label}
-      </button>
+    <button
+      type="button"
+      onClick={() => {
+        setIndex(0);
+        setOpen(true);
+      }}
+      className="inline-flex items-center gap-2 rounded-full border-2 border-orange-500 px-5 py-2 text-sm font-semibold text-orange-500 transition hover:-translate-y-0.5 hover:bg-orange-500 hover:text-white"
+    >
+      <FiImage className="h-4 w-4" aria-hidden="true" />
+      {label}
+    </button>
 
       {open &&
         createPortal(

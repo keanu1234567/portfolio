@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin, FaFacebook, FaDiscord } from "react-icons/fa6"; 
+import { FiHome, FiFolder, FiTool, FiUser, FiMail } from "react-icons/fi";
 
 const links = [
-  { href: "/", label: "Home", icon: "🏠" },
-  { href: "/projects", label: "Projects", icon: "📁" },
-  { href: "/services", label: "Services", icon: "🛠️" },
-  { href: "/about", label: "About", icon: "👤" },
-  { href: "/contact", label: "Contact", icon: "✉️" },
+  { href: "/", label: "Home", Icon: FiHome },
+  { href: "/projects", label: "Projects", Icon: FiFolder },
+  { href: "/services", label: "Services", Icon: FiTool },
+  { href: "/about", label: "About", Icon: FiUser },
+  { href: "/contact", label: "Contact", Icon: FiMail },
 ];
 
 const social =
@@ -48,7 +49,7 @@ export default function Sidebar() {
               : "hover:bg-white/60 dark:hover:bg-white/5"
           }`}
         >
-          <span>{l.icon}</span>
+          <l.Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
           {l.label}
         </Link>
       ))}
