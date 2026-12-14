@@ -10,7 +10,7 @@ export const metadata = {
     template: "%s | Keanu James Grecia",
   },
   description:
-    "Keanu James Grecia, Developer. Portfolio of projects, skills and experience.",
+    "Keanu James Grecia,  Full Stack Junior Developer. I'm a junior developer passionate about creating functional, user-friendly digital solutions. I specialize in web development, database management, and system development, while continuously exploring new technologies and turning ideas into reality..",
   keywords: ["Keanu James Grecia", "Developer", "portfolio"],
   authors: [{ name: "Keanu James Grecia" }],
   verification: {
